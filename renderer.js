@@ -590,6 +590,17 @@ function updateTurn() {
 // ============================
 // ПЕРЕВІРКА ПЕРЕМОЖЦЯ
 // ============================
+function showGameResult(winner) {
+  if (gameMode === "online") {
+    const isWinner = onlineColor === winner;
+
+    alert(isWinner ? "🏆 You Win!" : "❌ You Lose!");
+
+    return;
+  }
+
+  alert(`🏆 ${winner} wins!`);
+}
 
 function checkWinner() {
   const whitePieces = pieces.filter((piece) => piece.color === "white");
@@ -605,7 +616,7 @@ function checkWinner() {
 
     stopTimer();
 
-    alert("🏆 Black wins!");
+    showGameResult("black");
 
     return;
   }
@@ -619,7 +630,7 @@ function checkWinner() {
 
     stopTimer();
 
-    alert("🏆 White wins!");
+    showGameResult("white");
 
     return;
   }
@@ -655,7 +666,7 @@ function checkWinner() {
 
     const winner = currentPlayer === "white" ? "Black" : "White";
 
-    alert(`🏆 ${winner} wins!`);
+    showGameResult(winner.toLowerCase());
   }
 }
 
