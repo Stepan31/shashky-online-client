@@ -196,6 +196,7 @@ function serializeOnlineState() {
 }
 function applyOnlineState(state, fromOpponent) {
   if (!state || !Array.isArray(state.pieces)) return;
+
   // Звук лише тоді, коли дошка справді змінилася
   if (fromOpponent) {
     const boardChanged =
@@ -215,19 +216,36 @@ function applyOnlineState(state, fromOpponent) {
       playMoveSound(state.pieces.length < pieces.length);
     }
   }
+
   applyingRemoteState = true;
+
   pieces = state.pieces.map((piece) => ({
     row: piece.row,
     col: piece.col,
     color: piece.color,
     king: !!piece.king,
   }));
+
   currentPlayer = state.currentPlayer === "black" ? "black" : "white";
+
   selectedPiece = null;
   aiCapturing = false;
-  gameStarted = true;
+
+  // Враховуємо завершення гри від сервера
+  gameStarted = !state.gameOver;
+
   updateTurn();
   renderPieces();
-  if (fromOpponent) startTimer();
+
   applyingRemoteState = false;
+
+  if (state.gameOver) {
+    stopTimer();
+    checkWinner();
+    return;
+  }
+
+  if (fromOpponent) {
+    startTimer();
+  }
 }

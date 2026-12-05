@@ -591,15 +591,15 @@ function updateTurn() {
 // ПЕРЕВІРКА ПЕРЕМОЖЦЯ
 // ============================
 function showGameResult(winner) {
-  if (gameMode === "online") {
-    const isWinner = onlineColor === winner;
+  setTimeout(() => {
+    if (gameMode === "online") {
+      const isWinner = onlineColor === winner;
+      alert(isWinner ? "🏆 You Win!" : "❌ You Lose!");
+      return;
+    }
 
-    alert(isWinner ? "🏆 You Win!" : "❌ You Lose!");
-
-    return;
-  }
-
-  alert(`🏆 ${winner} wins!`);
+    alert(`🏆 ${winner} wins!`);
+  }, 0);
 }
 
 function checkWinner() {
